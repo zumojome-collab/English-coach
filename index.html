@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b67"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="English Coach">
+<link rel="manifest" href="manifest.webmanifest">
+<title>English Speaking Coach</title>
+<style>
+:root{--navy:#123b67;--blue:#1769aa;--bg:#f3f6fa;--ink:#172536;--muted:#68788b;--green:#13865b;--line:#dce5ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:90px}
+header{background:linear-gradient(135deg,#123b67,#1769aa);color:white;padding:22px 18px 24px;border-radius:0 0 24px 24px}
+header h1{font-size:22px;margin:0 0 5px}header p{margin:0;opacity:.88;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px}
+nav{display:flex;gap:8px;overflow:auto;margin:4px 0 14px}
+nav button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:22px;padding:10px 14px;color:var(--ink);font-weight:650}
+nav button.active{background:var(--navy);color:white;border-color:var(--navy)}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin:11px 0;box-shadow:0 3px 12px #183b5c0a}
+.kicker{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:.06em}.muted{color:var(--muted);font-size:13px}
+h2{font-size:18px;margin:5px 0 8px}h3{font-size:15px;margin:3px 0 8px}
+button,.btn{cursor:pointer;border:0;border-radius:12px;padding:12px 14px;font-weight:700;background:var(--blue);color:white}
+button.secondary{background:#eaf2f9;color:var(--navy)}button.green{background:var(--green)}button:disabled{opacity:.5}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:110px}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}.bubble{padding:12px;border-radius:13px;margin:9px 0;line-height:1.5}.ai{background:#edf4fb}.user{background:#eaf7f0}
+.score{font-size:30px;font-weight:850;color:var(--green)}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf4fb;color:var(--navy);font-size:11px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#f5f8fb;border-radius:12px;padding:10px}.metric b{display:block;font-size:19px}
+.progress{height:8px;background:#e6edf4;border-radius:8px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green)}
+.lessonrow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:10px max(14px,env(safe-area-inset-left));text-align:center;color:var(--muted);font-size:11px;backdrop-filter:blur(10px)}
+.hidden{display:none!important}.notice{background:#fff7e6;border:1px solid #f3d89b;border-radius:12px;padding:11px;font-size:12px;color:#76500a}
+</style></head>
+<body>
+<header><h1>English Speaking Coach</h1><p>เรียนภาษาอังกฤษทุกวัน • ฝึกพูด • ตรวจ Grammar • พัฒนาการสื่อสาร</p></header>
+<main>
+<nav>
+<button class="active" data-tab="today">บทเรียนวันนี้</button><button data-tab="speak">ฝึกสนทนา</button><button data-tab="progress">พัฒนาการ</button><button data-tab="settings">ตั้งค่า</button>
+</nav>
+<section id="today">
+<div class="card">
+<div class="kicker">DAILY LEARNING PLAN</div><h2 id="todayTitle">Day 1 · Introductions at Work</h2>
+<p class="muted" id="todayThai">การแนะนำตัวและพูดคุยกับเพื่อนร่วมงาน</p>
+<div class="grid"><div class="metric"><span class="muted">บทเรียน</span><b>45 นาที</b></div><div class="metric"><span class="muted">เป้าหมาย</span><b>พูดได้จริง</b></div></div>
+</div>
+<div class="card"><div class="kicker">TODAY'S VOCABULARY</div><h3>คำศัพท์ประจำวัน</h3><div id="vocab"></div></div>
+<div class="card"><div class="kicker">LISTEN & REPEAT</div><h3>ฟังและฝึกพูดตาม</h3><p id="phrase" style="font-weight:700;font-size:18px">Good morning. How is production going today?</p><p class="muted" id="phraseThai">สวัสดีตอนเช้า วันนี้การผลิตเป็นอย่างไรบ้าง?</p><button class="secondary" id="listenPhrase">🔊 ฟังประโยค</button></div>
+<div class="card"><div class="kicker">SPEAKING & AI CONVERSATION COACH</div><h3>ฝึกพูดโต้ตอบประจำวัน</h3><p id="scenario" class="muted">สถานการณ์: พบเพื่อนร่วมงานในตอนเช้าและถามความคืบหน้าการผลิต</p><div class="bubble ai" id="question">Good morning! How is the production progress today?</div>
+<textarea id="answer" placeholder="พิมพ์คำตอบ หรือกดปุ่มไมโครโฟนเพื่อพูดภาษาอังกฤษ..."></textarea>
+<div class="actions" style="margin-top:9px"><button id="mic">🎙️ พูดคำตอบ</button><button class="secondary" id="check">ตรวจคำตอบ</button></div><p class="muted" id="micStatus">รองรับการพูดผ่าน Safari/เบราว์เซอร์ที่รองรับ Speech Recognition</p>
+<div id="feedback" class="hidden"></div>
+</div>
+<div class="card"><div class="kicker">DAILY REVIEW</div><h3>สรุปกิจกรรมวันนี้</h3><div class="lessonrow"><span>คำศัพท์</span><b>5 นาที</b></div><div class="lessonrow"><span>Listening</span><b>15 นาที</b></div><div class="lessonrow"><span>Shadowing</span><b>10 นาที</b></div><div class="lessonrow"><span>AI Speaking</span><b>10 นาที</b></div><div class="lessonrow"><span>ทบทวน</span><b>5 นาที</b></div></div>
+</section>
+<section id="speak" class="hidden">
+<div class="card"><div class="kicker">CONVERSATION PRACTICE</div><h2>เลือกสถานการณ์ฝึกพูด</h2><select id="scenarioSelect"><option value="0">Daily conversation · สนทนาทั่วไป</option><option value="1">Production update · รายงานการผลิต</option><option value="2">Problem solving · แจ้งปัญหา</option><option value="3">Meeting discussion · แสดงความคิดเห็นในที่ประชุม</option><option value="4">Presentation · นำเสนอผลงาน</option></select><div class="bubble ai" id="freeQuestion">Can you introduce yourself and tell me about your job?</div><textarea id="freeAnswer" placeholder="Your answer..."></textarea><div class="actions"><button id="freeMic">🎙️ พูด</button><button class="secondary" id="freeCheck">ตรวจคำตอบ</button><button class="secondary" id="nextQuestion">คำถามถัดไป</button></div><div id="freeFeedback"></div></div>
+<div class="notice">การตรวจในโหมดออฟไลน์ใช้กฎภาษาเบื้องต้นเพื่อช่วยฝึก ส่วนการสนทนาและวิเคราะห์เชิงลึกด้วย AI ต้องเชื่อมต่อบริการ AI ผ่านเซิร์ฟเวอร์ที่ตั้งค่าไว้</div>
+</section>
+<section id="progress" class="hidden">
+<div class="card"><div class="kicker">YOUR LEARNING JOURNEY</div><h2>พัฒนาการของฉัน</h2><div class="grid"><div class="metric"><span class="muted">วันที่ฝึกแล้ว</span><b id="daysDone">0</b></div><div class="metric"><span class="muted">จำนวนครั้งที่ฝึก</span><b id="sessions">0</b></div><div class="metric"><span class="muted">คะแนนเฉลี่ย</span><b id="avgScore">—</b></div><div class="metric"><span class="muted">คำตอบที่บันทึก</span><b id="answersCount">0</b></div></div><h3 style="margin-top:17px">คะแนนล่าสุด</h3><div id="scoreHistory" class="muted">ยังไม่มีข้อมูล เริ่มฝึกพูดเพื่อเก็บคะแนน</div></div>
+<div class="card"><h3>เป้าหมายการพัฒนา</h3><p class="muted">ฝึกสม่ำเสมอและทบทวนประโยคที่ระบบแนะนำ</p><div id="skillBars"></div></div>
+</section>
+<section id="settings" class="hidden">
+<div class="card"><div class="kicker">APP SETTINGS</div><h2>ตั้งค่าแอป</h2><label class="muted">ชื่อผู้เรียน (ไม่บังคับ)</label><input id="learnerName" placeholder="ชื่อของคุณ"><label class="muted" style="display:block;margin-top:12px">วันเริ่มต้นหลักสูตร</label><input id="startDate" type="date"><label class="muted" style="display:block;margin-top:12px">AI API endpoint (ถ้ามีเซิร์ฟเวอร์ของคุณ)</label><input id="apiEndpoint" placeholder="https://your-server.example/api/coach"><p class="muted">ไม่ควรใส่ API key โดยตรงในแอปที่เผยแพร่สาธารณะ ให้เก็บคีย์ไว้บนเซิร์ฟเวอร์</p><button id="saveSettings">บันทึกการตั้งค่า</button></div>
+<div class="card"><h3>การติดตั้งบน iPhone</h3><ol class="muted"><li>เปิดเว็บไซต์แอปด้วย Safari</li><li>กดปุ่ม Share (สี่เหลี่ยมมีลูกศรขึ้น)</li><li>เลือก Add to Home Screen / เพิ่มไปยังหน้าจอโฮม</li><li>กด Add เพื่อสร้างไอคอนแอป</li></ol><button class="secondary" id="installBtn" style="display:none">ติดตั้งแอป</button></div>
+<div class="card"><button class="secondary" id="exportData">ส่งออกประวัติการฝึก (JSON)</button> <button class="secondary" id="clearData">ล้างประวัติการฝึก</button></div>
+</section>
+</main><footer>English Speaking Coach · ใช้ข้อมูลการฝึกเก็บไว้ในอุปกรณ์นี้</footer>
+<script>
+const lessons=[
+{title:"Introductions at Work",thai:"การแนะนำตัวและพูดคุยกับเพื่อนร่วมงาน",phrase:"Good morning. How is production going today?",phraseThai:"สวัสดีตอนเช้า วันนี้การผลิตเป็นอย่างไรบ้าง?",q:"Good morning! How is the production progress today?",scenario:"พบเพื่อนร่วมงานในตอนเช้าและถามความคืบหน้าการผลิต",v:[["production","การผลิต"],["progress","ความคืบหน้า"],["colleague","เพื่อนร่วมงาน"],["schedule","กำหนดการ"],["support","การสนับสนุน"]]},
+{title:"Giving a Production Update",thai:"การรายงานความคืบหน้าการผลิต",phrase:"We are on schedule, but one machine needs maintenance.",phraseThai:"เราทำงานตามกำหนด แต่มีเครื่องจักรหนึ่งเครื่องที่ต้องบำรุงรักษา",q:"Can you give me an update on today's production?",scenario:"หัวหน้าขอให้รายงานสถานะการผลิต",v:[["output","ปริมาณการผลิต"],["target","เป้าหมาย"],["delay","ความล่าช้า"],["capacity","กำลังการผลิต"],["on schedule","ตามกำหนด"]]},
+{title:"Explaining a Problem",thai:"การอธิบายปัญหาและสาเหตุ",phrase:"The machine stopped because of a technical issue.",phraseThai:"เครื่องจักรหยุดทำงานเนื่องจากปัญหาทางเทคนิค",q:"What happened, and what caused the delay?",scenario:"อธิบายปัญหาที่เกิดขึ้นและผลกระทบ",v:[["issue","ปัญหา"],["cause","สาเหตุ"],["investigate","ตรวจสอบ"],["solution","แนวทางแก้ไข"],["prevent","ป้องกัน"]]},
+{title:"Meeting Discussion",thai:"การแสดงความคิดเห็นในการประชุม",phrase:"I suggest improving the process to reduce downtime.",phraseThai:"ผมขอเสนอให้ปรับปรุงกระบวนการเพื่อลดเวลาหยุดเครื่อง",q:"What do you think we should improve first?",scenario:"แสดงความคิดเห็นและเสนอแนวทางปรับปรุง",v:[["suggest","เสนอแนะ"],["improve","ปรับปรุง"],["efficient","มีประสิทธิภาพ"],["priority","ลำดับความสำคัญ"],["feedback","ข้อเสนอแนะ"]]},
+{title:"Presenting an Improvement",thai:"การนำเสนอผลงานปรับปรุง",phrase:"This improvement can reduce working time and increase efficiency.",phraseThai:"การปรับปรุงนี้ช่วยลดเวลาทำงานและเพิ่มประสิทธิภาพ",q:"Could you explain the benefits of your improvement idea?",scenario:"นำเสนอแนวคิดปรับปรุงงานให้ทีมฟัง",v:[["benefit","ประโยชน์"],["reduce","ลด"],["increase","เพิ่ม"],["result","ผลลัพธ์"],["implementation","การดำเนินการ"]]}
+];
+const scenarios=[
+["Can you introduce yourself and tell me about your job?","Please introduce yourself and describe your main responsibilities."],
+["Can you give me an update on today's production?","Are we meeting the production target? Please explain."],
+["We have a machine problem. What happened, and what should we do?","How would you explain the root cause and corrective action?"],
+["What is your suggestion to improve this process?","Do you agree with this proposal? Why or why not?"],
+["Please present your improvement project and its benefits.","What results have you achieved so far?"]
+];
+let state=JSON.parse(localStorage.getItem("engCoach")||'{"scores":[],"answers":[],"settings":{}}');
+const $=id=>document.getElementById(id);let day=0,rec=null;
+function save(){localStorage.setItem("engCoach",JSON.stringify(state));renderProgress()}
+function renderLesson(){let s=lessons[day%lessons.length];$("todayTitle").textContent=`Day ${day+1} · ${s.title}`;$("todayThai").textContent=s.thai;$("phrase").textContent=s.phrase;$("phraseThai").textContent=s.phraseThai;$("question").textContent=s.q;$("scenario").textContent="สถานการณ์: "+s.scenario;$("vocab").innerHTML=s.v.map(x=>`<div class="lessonrow"><b>${x[0]}</b><span class="muted">${x[1]}</span></div>`).join("")}
+function say(t){if(!("speechSynthesis"in window)){alert("อุปกรณ์นี้ไม่รองรับการอ่านออกเสียง");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.88;speechSynthesis.speak(u)}
+function grammar(text){let fixes=[],s=text.trim();if(!s)return {fixes:["กรุณาพิมพ์หรือพูดคำตอบก่อน"],correct:s,score:0,tip:"ลองตอบเป็นภาษาอังกฤษ 1–3 ประโยค"};
+let c=s;
+const rules=[
+[/\bI am agree\b/gi,"I agree","ไม่ใช้ am หน้าคำกริยา agree"],
+[/\bhe have\b/gi,"he has","ประธาน he ใช้ has"],
+[/\bshe have\b/gi,"she has","ประธาน she ใช้ has"],
+[/\bit have\b/gi,"it has","ประธาน it ใช้ has"],
+[/\b(production|team|machine|he|she|it) have\b/gi,"$1 has","ประธานเอกพจน์ใช้ has"],
+[/\bdidn't went\b/gi,"didn't go","หลัง didn't ใช้กริยาช่องพื้นฐาน"],
+[/\bmore better\b/gi,"better","better เป็นขั้นกว่าอยู่แล้ว"],
+[/\bdiscuss about\b/gi,"discuss","discuss ไม่ต้องตามด้วย about"],
+[/\bexplain me\b/gi,"explain to me","ใช้ explain something to someone"],
+[/\bdepend of\b/gi,"depend on","วลีที่ถูกต้องคือ depend on"],
+[/\bpeople is\b/gi,"people are","people ใช้กริยา are"],
+[/\bthere have\b/gi,"there is / there are","เลือก is/are ตามคำนาม"]
+];
+rules.forEach(([re,repl,why])=>{if(re.test(c)){c=c.replace(re,repl);fixes.push(why)}});
+if(c&&!/[.!?]$/.test(c))c+=".";
+if(c&&/^[a-z]/.test(c))c=c[0].toUpperCase()+c.slice(1);
+let words=s.split(/\s+/).filter(Boolean).length;let score=Math.max(35,Math.min(98,70+(words>=8?8:0)+(fixes.length===0?12:-fixes.length*8)));
+return {fixes,correct:c,score,tip:fixes.length?"ทบทวนหลักไวยากรณ์ที่แนะนำ แล้วลองพูดประโยคใหม่":"สื่อสารได้ดี ลองเพิ่มรายละเอียดหรือเหตุผลเพื่อให้คำตอบสมบูรณ์ขึ้น"}}
+async function check(text,container){let result=grammar(text);let aiNote="";let endpoint=state.settings.apiEndpoint;if(endpoint){try{let r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,lesson:lessons[day%lessons.length].title,task:"Correct grammar, assess clarity and naturalness, suggest a better English sentence. Return JSON with corrected, explanation, score."})});if(r.ok){let d=await r.json();if(d.corrected)result.correct=d.corrected;if(d.explanation)aiNote=d.explanation;if(d.score)result.score=d.score}}catch(e){aiNote="เชื่อมต่อ AI endpoint ไม่สำเร็จ จึงใช้ระบบตรวจเบื้องต้นในอุปกรณ์"}}
+let safe=x=>String(x).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+container.innerHTML=`<div class="card"><div class="kicker">FEEDBACK</div><div class="score">${result.score}/100</div><span class="pill">${result.fixes.length?"ควรปรับปรุงบางจุด":"ทำได้ดี"}</span><h3 style="margin-top:12px">ประโยคที่คุณตอบ</h3><p>${safe(text)}</p><h3>ประโยคแนะนำ</h3><p style="color:var(--green);font-weight:750">${safe(result.correct)}</p><button class="secondary" onclick="say(${JSON.stringify(result.correct)})">🔊 ฟังประโยคที่แนะนำ</button><h3 style="margin-top:13px">คำแนะนำ</h3><p class="muted">${safe(result.fixes.join(" · ")||result.tip)} ${safe(aiNote)}</p><p class="muted">${safe(result.tip)}</p><button class="green" id="retrySentence">ฝึกพูดประโยคที่ถูกต้อง</button></div>`;
+container.querySelector("#retrySentence").onclick=()=>{let target=container.parentElement.querySelector("textarea");if(target){target.value=result.correct;target.focus()}};
+state.scores.push({date:new Date().toISOString(),score:result.score});state.answers.push({date:new Date().toISOString(),text,corrected:result.correct,score:result.score});save()}
+function listen(id){let target=$(id);let Speech=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Speech){$("micStatus").textContent="Safari บางเวอร์ชันไม่รองรับการถอดเสียง กรุณาพิมพ์คำตอบแทน หรือใช้เบราว์เซอร์ที่รองรับ";return}rec=new Speech();rec.lang="en-US";rec.interimResults=false;rec.maxAlternatives=1;rec.onstart=()=>$("micStatus").textContent="กำลังฟัง... พูดภาษาอังกฤษได้เลย";rec.onresult=e=>{target.value=e.results[0][0].transcript;$("micStatus").textContent="รับคำตอบแล้ว กดตรวจคำตอบได้เลย"};rec.onerror=e=>$("micStatus").textContent="ไม่สามารถรับเสียงได้: "+e.error;rec.onend=()=>{};rec.start()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");["today","speak","progress","settings"].forEach(t=>$(t).classList.toggle("hidden",t!==b.dataset.tab));});
+$("listenPhrase").onclick=()=>say(lessons[day%lessons.length].phrase);$("mic").onclick=()=>listen("answer");$("check").onclick=()=>check($("answer").value,$("feedback"));
+$("scenarioSelect").onchange=()=>{$("freeQuestion").textContent=scenarios[+$("scenarioSelect").value][0]};$("nextQuestion").onclick=()=>{$("scenarioSelect").selectedIndex=($("scenarioSelect").selectedIndex+1)%5;$("freeQuestion").textContent=scenarios[+$("scenarioSelect").value][0]};
+$("freeMic").onclick=()=>listen("freeAnswer");$("freeCheck").onclick=()=>check($("freeAnswer").value,$("freeFeedback"));
+function renderProgress(){let a=state.answers||[],s=state.scores||[];$("daysDone").textContent=new Set(a.map(x=>x.date.slice(0,10))).size;$("sessions").textContent=s.length;$("answersCount").textContent=a.length;$("avgScore").textContent=s.length?Math.round(s.reduce((n,x)=>n+x.score,0)/s.length):"—";$("scoreHistory").innerHTML=s.length?s.slice(-8).reverse().map(x=>`<div class="lessonrow"><span>${new Date(x.date).toLocaleDateString("th-TH")}</span><b>${x.score}/100</b></div>`).join(""):"ยังไม่มีข้อมูล เริ่มฝึกพูดเพื่อเก็บคะแนน";$("skillBars").innerHTML=["Speaking","Grammar","Vocabulary","Pronunciation","Communication"].map((x,i)=>`<div style="margin:10px 0"><div class="lessonrow"><span>${x}</span><b>${s.length?Math.min(96,Math.round((s.reduce((n,z)=>n+z.score,0)/s.length)+(i-2)*3))+"%":"ยังไม่มีคะแนน"}</b></div><div class="progress"><span style="width:${s.length?Math.min(96,Math.round((s.reduce((n,z)=>n+z.score,0)/s.length)+(i-2)*3)):0}%"></span></div></div>`).join("")}
+$("saveSettings").onclick=()=>{state.settings={name:$("learnerName").value,startDate:$("startDate").value,apiEndpoint:$("apiEndpoint").value};save();alert("บันทึกการตั้งค่าแล้ว")};
+$("exportData").onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="english-coach-progress.json";a.click();URL.revokeObjectURL(a.href)};
+$("clearData").onclick=()=>{if(confirm("ยืนยันล้างประวัติการฝึกทั้งหมด?")){state.scores=[];state.answers=[];save()}};
+if(state.settings){$("learnerName").value=state.settings.name||"";$("startDate").value=state.settings.startDate||"";$("apiEndpoint").value=state.settings.apiEndpoint||""}
+if(state.settings.startDate){let diff=Math.max(0,Math.floor((Date.now()-new Date(state.settings.startDate))/86400000));day=diff%90}
+renderLesson();renderProgress();
+if("serviceWorker"in navigator&&location.protocol!=="file:")window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
